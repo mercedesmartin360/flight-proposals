@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Proposal · Brisbane – London · September 2026</title>
+<style>
+  :root {
+    --ink:        #12141a;
+    --ink-2:      #4a4d5a;
+    --ink-3:      #9196a6;
+    --rule:       #e6e8ef;
+    --bg:         #f5f6fa;
+    --white:      #ffffff;
+    --navy:       #0f2240;
+    --navy-mid:   #1a3a6b;
+    --navy-light: #e8edf6;
+    --gold:       #c8963c;
+    --gold-light: #fdf4e3;
+    --teal:       #0e6e6e;
+    --teal-light: #e4f4f4;
+    --red:        #b91c1c;
+    --red-light:  #fee2e2;
+    --green:      #166534;
+    --green-light:#dcfce7;
+    --purple:     #6b21a8;
+    --purple-light:#f3e8ff;
+    --purple-border:#d8b4fe;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .header { background: var(--navy); position: relative; overflow: hidden; }
+  .header-inner { max-width: 1040px; margin: 0 auto; padding: 3.5rem 2.5rem 0; position: relative; z-index: 1; }
+  .header-bg-line { position: absolute; top: 0; right: 0; bottom: 0; width: 55%; background: linear-gradient(135deg, transparent 30%, rgba(200,150,60,0.06) 100%); pointer-events: none; }
+  .header-eyebrow { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1rem; }
+  .header-title { font-family: Georgia, 'Times New Roman', serif; font-size: 2.6rem; font-weight: normal; font-style: italic; color: #fff; line-height: 1.15; margin-bottom: .35rem; max-width: 560px; }
+  .header-subtitle { font-size: 13px; color: rgba(255,255,255,.5); letter-spacing: .03em; margin-bottom: 2.5rem; }
+
+  .route-strip { display: flex; align-items: stretch; border-top: 1px solid rgba(255,255,255,.1); margin: 0 -2.5rem; }
+  .route-leg { flex: 1; padding: 1.1rem 2.5rem; border-right: 1px solid rgba(255,255,255,.08); }
+  .route-leg:last-child { border-right: none; }
+  .rl-num { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; }
+  .rl-route { font-size: 15px; font-weight: 700; color: #fff; display: block; }
+  .rl-date { font-size: 11px; color: rgba(255,255,255,.45); display: block; }
+
+  /* ── ALERT ── */
+  .alert { background: var(--gold-light); border-left: 3px solid var(--gold); padding: .7rem 2.5rem; font-size: 12px; color: #7a4a0a; line-height: 1.5; }
+
+  /* ── MAIN ── */
+  .main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 2.5rem 4rem; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 2.75rem; }
+  .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--navy); padding-bottom: .5rem; margin-bottom: 1.25rem; }
+  .section-left { display: flex; align-items: center; gap: .85rem; }
+  .section-pill { background: var(--navy); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; }
+  .section-route-label { font-size: 16px; font-weight: 700; color: var(--navy); }
+  .section-date-label { font-size: 12px; color: var(--ink-3); }
+
+  /* ── GRID ── */
+  .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+  /* ── CARD ── */
+  .card { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .15s; }
+  .card:hover { box-shadow: 0 6px 24px rgba(15,34,64,.1); }
+  .card.is-sale { border: 2px solid var(--gold); }
+  .card.is-urgent { border: 2px solid var(--red); }
+
+  .card-band { padding: .42rem 1rem; font-size: 9.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+  .band-navy  { background: var(--navy);  color: #fff; }
+  .band-teal  { background: var(--teal);  color: #fff; }
+  .band-gold  { background: var(--gold);  color: #fff; }
+  .band-red   { background: var(--red);   color: #fff; }
+
+  .card-body { padding: 1.1rem 1.25rem; flex: 1; display: flex; flex-direction: column; gap: .7rem; }
+
+  .airline-row { display: flex; justify-content: space-between; align-items: center; }
+  .airline-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .flight-codes { font-size: 11px; color: var(--ink-3); font-family: monospace; }
+
+  /* ── TIMELINE ── */
+  .tl { display: flex; align-items: center; }
+  .tl-ap { min-width: 52px; }
+  .tl-ap.right { text-align: right; }
+  .ap-code { font-size: 21px; font-weight: 700; color: var(--navy); letter-spacing: .01em; line-height: 1; display: block; }
+  .ap-time { font-size: 12px; font-weight: 600; color: var(--ink-2); display: block; margin-top: 1px; }
+  .ap-date { font-size: 10px; color: var(--ink-3); display: block; }
+  .tl-mid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 6px; }
+  .tm-dur { font-size: 10px; color: var(--ink-3); white-space: nowrap; }
+  .tm-line { width: 100%; height: 1px; background: linear-gradient(to right, var(--rule), var(--navy-mid), var(--rule)); }
+  .tm-fn { font-size: 10px; color: var(--ink-3); font-family: monospace; }
+
+  /* ── STOPOVER ── */
+  .stopover { display: flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 500; flex-wrap: wrap; }
+  .sw-navy { background: var(--navy-light); color: var(--navy-mid); }
+  .sw-teal { background: var(--teal-light); color: var(--teal); }
+  .sw-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .sw-dur { font-weight: 700; }
+  .sw-name { font-weight: 400; color: var(--ink-3); font-size: 10px; }
+
+  .totals-row { display: flex; gap: 1rem; padding-top: .6rem; border-top: .5px solid var(--rule); font-size: 11px; color: var(--ink-3); }
+  .totals-row strong { color: var(--ink-2); font-weight: 600; }
+
+  /* ── PRICE FOOTER ── */
+  .card-price { padding: .85rem 1.25rem; border-top: 1px solid var(--rule); background: var(--bg); }
+
+  /* single cabin */
+  .price-single { display: flex; align-items: center; justify-content: space-between; }
+  .price-val { font-size: 24px; font-weight: 700; color: var(--navy); letter-spacing: -.02em; line-height: 1; }
+  .price-val.sale { color: var(--red); }
+  .price-cabin-label { font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; margin-top: 2px; }
+
+  /* dual cabin */
+  .price-dual { display: flex; gap: 0; }
+  .price-cabin { flex: 1; padding: .5rem .6rem; }
+  .price-cabin:first-child { border-right: 1px solid var(--rule); }
+  .price-cabin .pc-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 3px; display: flex; align-items: center; gap: 4px; }
+  .pc-label .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .dot-biz { background: var(--navy); }
+  .dot-prem { background: var(--purple); }
+  .price-cabin .pc-val { font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .pc-val.biz-color { color: var(--navy); }
+  .pc-val.prem-color { color: var(--purple); }
+  .price-cabin .pc-sub { font-size: 9px; color: var(--ink-3); margin-top: 2px; }
+
+  /* ── TAGS ── */
+  .price-tag { font-size: 9px; font-weight: 700; padding: 3px 9px; border-radius: 20px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .tag-sale    { background: var(--red-light);    color: var(--red);    border: 1px solid #fca5a5; }
+  .tag-urgent  { background: var(--red-light);    color: var(--red);    border: 1px solid #fca5a5; }
+  .tag-value   { background: var(--green-light);  color: var(--green);  border: 1px solid #86efac; }
+  .tag-flex    { background: var(--navy-light);   color: var(--navy);   border: 1px solid #c0cfe8; }
+  .tag-fastest { background: var(--teal-light);   color: var(--teal);   border: 1px solid #5eead4; }
+  .tag-row { display: flex; gap: 5px; margin-top: .5rem; flex-wrap: wrap; }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--rule); margin: 2rem 0; }
+
+  /* ── FOOTER ── */
+  .footer { background: var(--white); border-top: 1px solid var(--rule); padding: 1.5rem 2.5rem; font-size: 11px; color: var(--ink-3); line-height: 1.8; }
+  .footer strong { color: var(--ink-2); }
+
+  @media (max-width: 820px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .route-strip { flex-direction: column; }
+    .header-title { font-size: 1.9rem; }
+    .main { padding: 1.5rem 1rem 3rem; }
+    .alert { padding: .7rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-bg-line"></div>
+    <div class="header-eyebrow">Executive Travel · Business Class Proposal</div>
+    <h1 class="header-title">Brisbane – London,<br>September 2026</h1>
+    <p class="header-subtitle">Live-quoted fares · Two legs · Business &amp; Premium Economy options</p>
+    <div class="route-strip">
+      <div class="route-leg">
+        <span class="rl-num">Leg 1 — Outbound</span>
+        <span class="rl-route">BNE → LHR</span>
+        <span class="rl-date">Wednesday 17 September 2026</span>
+      </div>
+      <div class="route-leg">
+        <span class="rl-num">Leg 2 — Return</span>
+        <span class="rl-route">LHR → BNE</span>
+        <span class="rl-date">Sat 26 Sep (Option A) · Tue 29 Sep (Options B &amp; C)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="main">
+
+  <!-- ════ LEG 1 ════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-left">
+        <span class="section-pill">Leg 1</span>
+        <span class="section-route-label">Brisbane (BNE) → London Heathrow (LHR)</span>
+      </div>
+      <span class="section-date-label">Wednesday 17 September 2026 · 3 options</span>
+    </div>
+
+    <div class="card-grid">
+
+      <!-- L1 Option A — Qantas via SIN, Business only -->
+      <div class="card">
+        <div class="card-band band-navy">Qantas · Via Singapore</div>
+        <div class="card-body">
+          <div class="airline-row">
+            <span class="airline-name">Qantas Airways</span>
+            <span class="flight-codes">QF51 + QF219</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">BNE</span><span class="ap-time">11:05</span><span class="ap-date">Wed 17 Sep</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">8h 20m</span><div class="tm-line"></div><span class="tm-fn">QF51</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">SIN</span><span class="ap-time">17:25</span><span class="ap-date">Wed 17 Sep</span>
+            </div>
+          </div>
+          <div class="stopover sw-navy">
+            <span class="sw-dot"></span>
+            <span>Singapore Changi&nbsp;·&nbsp;<span class="sw-dur">4h 25m</span> stopover</span>
+            <span class="sw-name">Qantas Business Lounge</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">SIN</span><span class="ap-time">21:50</span><span class="ap-date">Wed 17 Sep</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">14h 15m</span><div class="tm-line"></div><span class="tm-fn">QF219</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">LHR</span><span class="ap-time">05:05</span><span class="ap-date">Fri 19 Sep · T3</span>
+            </div>
+          </div>
+          <div class="totals-row">
+            <span>Total <strong>27h 00m</strong></span><span>1 stop · SIN</span><span>A330 + A380</span>
+          </div>
+        </div>
+        <div class="card-price">
+          <div class="price-single">
+            <div>
+              <div class="price-val">A$7,932</div>
+              <div class="price-cabin-label">Business Flex · 5 seats left</div>
+            </div>
+            <span class="price-tag tag-flex">Flex only</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- L1 Option B — Emirates via DXB, Business + Prem Eco -->
+      <div class="card">
+        <div class="card-band band-teal">Emirates · Via Dubai</div>
+        <div class="card-body">
+          <div class="airline-row">
+            <span class="airline-name">Emirates (QF codeshare)</span>
+            <span class="flight-codes">QF8435 + QF8001</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">BNE</span><span class="ap-time">21:00</span><span class="ap-date">Wed 17 Sep</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">14h 20m</span><div class="tm-line"></div><span class="tm-fn">QF8435</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">DXB</span><span class="ap-time">05:20</span><span class="ap-date">Fri 19 Sep</span>
+            </div>
+          </div>
+          <div class="stopover sw-teal">
+            <span class="sw-dot"></span>
+            <span>Dubai International&nbsp;·&nbsp;<span class="sw-dur">2h 25m</span> stopover</span>
+            <span class="sw-name">Emirates Lounge</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">DXB</span><span class="ap-time">07:45</span><span class="ap-date">Fri 19 Sep</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">7h 40m</span><div class="tm-line"></div><span class="tm-fn">QF8001</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">LHR</span><span class="ap-time">12:25</span><span class="ap-date">Fri 19 Sep</span>
+            </div>
+          </div>
+          <div class="totals-row">
+            <span>Total <strong>24h 25m</strong></span><span>1 stop · DXB</span><span>Emirates A380</span>
+          </div>
+        </div>
+        <div class="card-price">
+          <div class="price-dual">
+            <div class="price-cabin">
+              <div class="pc-label"><span class="dot dot-biz"></span> Business</div>
+              <div class="pc-val biz-color">A$8,620</div>
+              <div class="pc-sub">Flex only</div>
+            </div>
+            <div class="price-cabin" style="background:var(--purple-light)">
+              <div class="pc-label" style="color:var(--purple)"><span class="dot dot-prem"></span> Prem Economy</div>
+              <div class="pc-val prem-color">A$4,009</div>
+              <div class="pc-sub" style="color:var(--purple);opacity:.7">Also available</div>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="price-tag tag-fastest">Faster route</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- L1 Option C — Emirates via DXB, Business Sale only -->
+      <div class="card is-sale">
+        <div class="card-band band-gold">Best Price · Via Dubai</div>
+        <div class="card-body">
+          <div class="airline-row">
+            <span class="airline-name">Emirates (QF codeshare)</span>
+            <span class="flight-codes">QF8431 + EK31</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">BNE</span><span class="ap-time">01:55</span><span class="ap-date">Wed 17 Sep</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">14h 10m</span><div class="tm-line"></div><span class="tm-fn">QF8431</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">DXB</span><span class="ap-time">10:05</span><span class="ap-date">Wed 17 Sep</span>
+            </div>
+          </div>
+          <div class="stopover sw-teal">
+            <span class="sw-dot"></span>
+            <span>Dubai International&nbsp;·&nbsp;<span class="sw-dur">1h 20m</span> stopover</span>
+            <span class="sw-name">Emirates Lounge</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">DXB</span><span class="ap-time">11:25</span><span class="ap-date">Wed 17 Sep</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">7h 45m</span><div class="tm-line"></div><span class="tm-fn">EK31</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">LHR</span><span class="ap-time">16:10</span><span class="ap-date">Wed 17 Sep ✓</span>
+            </div>
+          </div>
+          <div class="totals-row">
+            <span>Total <strong>23h 15m</strong></span><span>1 stop · DXB</span><span>Arrives same day</span>
+          </div>
+        </div>
+        <div class="card-price">
+          <div class="price-single">
+            <div>
+              <div class="price-val sale">A$5,022</div>
+              <div class="price-cabin-label">Business Sale · Early dep 01:55</div>
+            </div>
+            <span class="price-tag tag-sale">Best price</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ LEG 2 ════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-left">
+        <span class="section-pill">Leg 2</span>
+        <span class="section-route-label">London Heathrow (LHR) → Brisbane (BNE)</span>
+      </div>
+      <span class="section-date-label">3 options across two dates</span>
+    </div>
+
+    <div class="card-grid">
+
+      <!-- L2 Option A — QF via SIN, Business only, URGENT -->
+      <div class="card is-urgent">
+        <div class="card-band band-red">⚠ Only 2 seats left · Sat 26 Sep</div>
+        <div class="card-body">
+          <div class="airline-row">
+            <span class="airline-name">Qantas Airways</span>
+            <span class="flight-codes">QF2 + QF52</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">LHR</span><span class="ap-time">20:50</span><span class="ap-date">Sat 26 Sep · T3</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">13h 40m</span><div class="tm-line"></div><span class="tm-fn">QF2</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">SIN</span><span class="ap-time">17:30</span><span class="ap-date">Sun 27 Sep</span>
+            </div>
+          </div>
+          <div class="stopover sw-navy">
+            <span class="sw-dot"></span>
+            <span>Singapore Changi&nbsp;·&nbsp;<span class="sw-dur">3h 00m</span> stopover</span>
+            <span class="sw-name">Qantas Business Lounge</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">SIN</span><span class="ap-time">20:30</span><span class="ap-date">Sun 27 Sep</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">7h 30m</span><div class="tm-line"></div><span class="tm-fn">QF52</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">BNE</span><span class="ap-time">06:00</span><span class="ap-date">Mon 28 Sep</span>
+            </div>
+          </div>
+          <div class="totals-row">
+            <span>Total <strong>24h 10m</strong></span><span>1 stop · SIN</span><span>A380 + A330</span>
+          </div>
+        </div>
+        <div class="card-price">
+          <div class="price-single">
+            <div>
+              <div class="price-val">A$8,604</div>
+              <div class="price-cabin-label">Business Flex · 2 seats remaining</div>
+            </div>
+            <span class="price-tag tag-urgent">Book urgently</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- L2 Option B — QF via PER, Business + Prem Eco -->
+      <div class="card">
+        <div class="card-band band-navy">Qantas · Via Perth · Tue 29 Sep</div>
+        <div class="card-body">
+          <div class="airline-row">
+            <span class="airline-name">Qantas Airways</span>
+            <span class="flight-codes">QF10 + QF946</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">LHR</span><span class="ap-time">11:55</span><span class="ap-date">Tue 29 Sep · T3</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">16h 50m</span><div class="tm-line"></div><span class="tm-fn">QF10</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">PER</span><span class="ap-time">11:45</span><span class="ap-date">Wed 1 Oct</span>
+            </div>
+          </div>
+          <div class="stopover sw-navy">
+            <span class="sw-dot"></span>
+            <span>Perth Airport&nbsp;·&nbsp;<span class="sw-dur">3h 55m</span> stopover</span>
+            <span class="sw-name">Qantas Business Lounge</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">PER</span><span class="ap-time">15:40</span><span class="ap-date">Wed 1 Oct</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">4h 25m</span><div class="tm-line"></div><span class="tm-fn">QF946</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">BNE</span><span class="ap-time">22:05</span><span class="ap-date">Wed 1 Oct</span>
+            </div>
+          </div>
+          <div class="totals-row">
+            <span>Total <strong>25h 10m</strong></span><span>1 stop · PER</span><span>A380 + 737</span>
+          </div>
+        </div>
+        <div class="card-price">
+          <div class="price-dual">
+            <div class="price-cabin">
+              <div class="pc-label"><span class="dot dot-biz"></span> Business</div>
+              <div class="pc-val biz-color">A$8,444</div>
+              <div class="pc-sub">Flex</div>
+            </div>
+            <div class="price-cabin" style="background:var(--purple-light)">
+              <div class="pc-label" style="color:var(--purple)"><span class="dot dot-prem"></span> Prem Economy</div>
+              <div class="pc-val prem-color">A$6,136</div>
+              <div class="pc-sub" style="color:var(--purple);opacity:.7">Also available</div>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="price-tag tag-value">Best value return</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- L2 Option C — Emirates via DXB, Business + Prem Eco -->
+      <div class="card">
+        <div class="card-band band-teal">Emirates · Via Dubai · Tue 29 Sep</div>
+        <div class="card-body">
+          <div class="airline-row">
+            <span class="airline-name">Emirates (QF codeshare)</span>
+            <span class="flight-codes">EK2 + QF8430</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">LHR</span><span class="ap-time">14:25</span><span class="ap-date">Tue 29 Sep</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">7h 00m</span><div class="tm-line"></div><span class="tm-fn">EK2</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">DXB</span><span class="ap-time">00:25</span><span class="ap-date">Wed 1 Oct</span>
+            </div>
+          </div>
+          <div class="stopover sw-teal">
+            <span class="sw-dot"></span>
+            <span>Dubai International&nbsp;·&nbsp;<span class="sw-dur">2h 05m</span> stopover</span>
+            <span class="sw-name">Emirates Lounge</span>
+          </div>
+          <div class="tl">
+            <div class="tl-ap">
+              <span class="ap-code">DXB</span><span class="ap-time">02:30</span><span class="ap-date">Wed 1 Oct</span>
+            </div>
+            <div class="tl-mid"><span class="tm-dur">13h 50m</span><div class="tm-line"></div><span class="tm-fn">QF8430</span></div>
+            <div class="tl-ap right">
+              <span class="ap-code">BNE</span><span class="ap-time">22:20</span><span class="ap-date">Wed 1 Oct</span>
+            </div>
+          </div>
+          <div class="totals-row">
+            <span>Total <strong>22h 55m</strong></span><span>1 stop · DXB</span><span>Fastest return</span>
+          </div>
+        </div>
+        <div class="card-price">
+          <div class="price-dual">
+            <div class="price-cabin">
+              <div class="pc-label"><span class="dot dot-biz"></span> Business</div>
+              <div class="pc-val biz-color">A$9,402</div>
+              <div class="pc-sub">Flex</div>
+            </div>
+            <div class="price-cabin" style="background:var(--purple-light)">
+              <div class="pc-label" style="color:var(--purple)"><span class="dot dot-prem"></span> Prem Economy</div>
+              <div class="pc-val prem-color">A$5,015</div>
+              <div class="pc-sub" style="color:var(--purple);opacity:.7">Also available</div>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="price-tag tag-fastest">Fastest return</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Fares:</strong> All prices extracted directly from Qantas booking system screenshots — live-quoted at time of document preparation. &nbsp;|&nbsp;
+  <strong>Stopovers:</strong> Calculated from quoted departure and arrival times. &nbsp;|&nbsp;
+  <strong>Cabin key:</strong> <span style="color:var(--navy);font-weight:600">■</span> Business Class &nbsp; <span style="color:var(--purple);font-weight:600">■</span> Premium Economy — where shown, both cabins available on the same flights. &nbsp;|&nbsp;
+  <strong>Availability:</strong> Leg 2 Option A has only 2 Business seats remaining — book immediately if selected. &nbsp;|&nbsp;
+  <strong>Book at:</strong> qantas.com &nbsp;|&nbsp;
+  All prices in AUD.
+</div>
+
+</body>
+</html>
